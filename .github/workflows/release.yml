@@ -20,7 +20,7 @@ jobs:
   check:
     name: Check for releasable changes
     if: github.event.workflow_run.conclusion == 'success'
-    runs-on: hetzner-docker
+    runs-on: ubuntu-24.04
     outputs:
       should-release: ${{ steps.check.outputs.should-release }}
       next-version: ${{ steps.check.outputs.next-version }}
@@ -42,7 +42,7 @@ jobs:
     name: Release Gesttalt
     needs: check
     if: needs.check.outputs.should-release == 'true'
-    runs-on: hetzner-docker
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
